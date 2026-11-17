@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>DOMI CONNECT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">D</span><div><b>DOMI CONNECT</b><small>Private workspace</small></div></div>
+      <span id="status" class="status">OFFLINE</span>
+    </header>
+
+    <section id="setupNotice" class="notice hidden">
+      <b>Konfigurimi nuk është përfunduar.</b>
+      <p>Hap <code>app.js</code> dhe vendos URL-në dhe çelësin publik (anon) të projektit tënd Supabase. Ndiq udhëzimet te README.</p>
+    </section>
+
+    <section id="authPanel" class="panel auth">
+      <h1>Mirë se erdhe</h1>
+      <p class="muted">Hyr me të njëjtën llogari në iPhone dhe në kompjuter.</p>
+      <label>Email<input id="email" type="email" autocomplete="username" placeholder="email@example.com"></label>
+      <label>Fjalëkalimi<input id="password" type="password" autocomplete="current-password" placeholder="Të paktën 12 karaktere"></label>
+      <div class="actions">
+        <button id="signInBtn">Hyr</button>
+        <button id="signUpBtn" class="secondary">Krijo llogari</button>
+      </div>
+      <p id="authMessage" class="feedback" role="status"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="welcome panel">
+        <div><h1>Hapësira jote</h1><p id="userEmail" class="muted"></p></div>
+        <button id="signOutBtn" class="secondary small">Dil</button>
+      </div>
+
+      <section class="panel composer">
+        <h2>Mesazh i ri</h2>
+        <textarea id="messageInput" rows="3" maxlength="5000" placeholder="Shkruaj një tekst..."></textarea>
+        <div class="actions end"><span class="muted tiny">Deri në 5,000 karaktere</span><button id="sendMessageBtn">Dërgo tekstin</button></div>
+      </section>
+
+      <section class="panel composer">
+        <h2>Dërgo skedar</h2>
+        <p class="muted tiny">Foto, video dhe dokumente. Madhësia maksimale e parazgjedhur: 25 MB për skedar.</p>
+        <input id="fileInput" type="file">
+        <div class="actions end"><span id="fileName" class="muted tiny">Asnjë skedar i zgjedhur</span><button id="uploadBtn">Ngarko skedarin</button></div>
+        <p class="muted tiny">Ngarkimi nga kompjuteri mund të refuzohet nga politikat e kompanisë. Ky aplikacion nuk i anashkalon ato.</p>
+      </section>
+
+      <section class="panel">
+        <div class="feedHead"><div><h2>Materialet</h2><p class="muted tiny">Sinkronizohen në të dy pajisjet.</p></div><button id="refreshBtn" class="secondary small">Rifresko</button></div>
+        <div id="feed" class="feed"><p class="muted">Po ngarkohen materialet...</p></div>
+      </section>
+      <p id="appMessage" class="feedback" role="status"></p>
+    </section>
+
+    <footer>DOMI CONNECT · Transferim privat · HTTPS</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
