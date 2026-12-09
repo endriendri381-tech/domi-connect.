@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111827">
   <title>DOMI CONNECT</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main class="shell">
@@ -45,9 +45,15 @@
 
       <section class="panel composer">
         <h2>Dërgo skedar</h2>
-        <p class="muted tiny">Foto, video dhe dokumente. Madhësia maksimale e parazgjedhur: 25 MB për skedar.</p>
+        <p class="muted tiny">Foto, video dhe dokumente. Madhësia maksimale e parazgjedhur: 500 MB për skedar.</p>
         <input id="fileInput" type="file">
         <div class="actions end"><span id="fileName" class="muted tiny">Asnjë skedar i zgjedhur</span><button id="uploadBtn">Ngarko skedarin</button></div>
+        <div id="transferPanel" class="transfer hidden" role="status" aria-live="polite">
+          <progress id="transferBar" value="0" max="100"></progress>
+          <p id="transferText" class="tiny"></p>
+          <p id="transferNote" class="tiny muted"></p>
+          <div id="transferResult"></div>
+        </div>
         <p class="muted tiny">Ngarkimi nga kompjuteri mund të refuzohet nga politikat e kompanisë. Ky aplikacion nuk i anashkalon ato.</p>
       </section>
 
@@ -58,9 +64,9 @@
       <p id="appMessage" class="feedback" role="status"></p>
     </section>
 
-    <footer>DOMI CONNECT · Transferim privat · HTTPS</footer>
+    <footer>DOMI CONNECT 3.0 · 500 MB · Transferim privat · HTTPS</footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
